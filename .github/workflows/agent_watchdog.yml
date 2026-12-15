@@ -1,0 +1,41 @@
+name: Gloaming Agent watchdog
+
+# Safety net for the self-chaining agent loop (see agent_loop.yml). Once an
+# hour it checks that the loop is still alive and restarts it if not. GitHub's
+# own schedule was too unreliable to start every 15-minute cycle (AUDIT F3),
+# but an hourly check that may run a few minutes late is fine for this job.
+# It never starts a cycle while one is running or queued, so it cannot pile
+# runs up in the loop's concurrency queue.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+
+jobs:
+  check-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Restart the agent loop if it has stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          runs=$(gh run list --workflow agent_loop.yml --limit 20 --json status,createdAt)
+          active=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+          if [ "$active" -gt 0 ]; then
+            echo "Loop alive: $active run(s) in progress or queued."
+            exit 0
+          fi
+          last=$(echo "$runs" | jq -r '.[0].createdAt // empty')
+          age=999999
+          if [ -n "$last" ]; then age=$(( $(date -u +%s) - $(date -u -d "$last" +%s) )); fi
+          if [ "$age" -lt 1500 ]; then
+            echo "Last run started ${age}s ago - loop alive."
+            exit 0
+          fi
+          echo "No run in progress and the last one started ${age}s ago - restarting the loop."
+          gh workflow run agent_loop.yml --ref master

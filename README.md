@@ -326,7 +326,7 @@ python -m backtest.fetch_hourly           # caches real hourly history under dat
 python -m backtest.since_close_backtest   # writes alpha_factory/results/since_close_backtest.json
 ```
 
-Run the Desk locally with `cd gloaming_desk && npm run dev`. Production cycles run on GitHub Actions (`.github/workflows/agent_loop.yml`, triggered externally every 15 minutes) and the Desk is published with the Vercel CLI.
+Run the Desk locally with `cd gloaming_desk && npm run dev`. Production cycles run on GitHub Actions (`.github/workflows/agent_loop.yml`, each run starting the next every 15 minutes, with an hourly watchdog in `agent_watchdog.yml`) and the Desk is published with the Vercel CLI.
 
 ## Repository layout
 

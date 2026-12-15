@@ -24,11 +24,22 @@ name: Gloaming Agent loop
 # queued for nearly an hour with nothing else actually in progress. GitHub's
 # own scheduler is not reliable enough at this cadence, full stop - removed
 # entirely rather than run two independent trigger sources into one queue.
+#
+# Self-chaining since 2026-12-15. The external trigger stopped on 2026-10-28
+# 04:45 UTC, 45 days after it was set up, and nothing ran for seven weeks.
+# Each run now starts its own successor: the schedule-next job waits for the
+# next quarter-hour mark and dispatches this workflow with the run's own
+# GITHUB_TOKEN (workflow_dispatch is the documented exception that a
+# GITHUB_TOKEN may trigger), so there is no outside account and no token to
+# expire. It dispatches only when no run is already queued, so a second
+# trigger source can never multiply the chain. agent_watchdog.yml restarts
+# the chain hourly if a run ever fails to hand over.
 on:
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: gloaming-agent-loop
@@ -123,3 +134,35 @@ jobs:
           # code change landing in between never blocks the ledger/log from saving.
           git pull --rebase origin master
           git push
+
+  schedule-next:
+    # Runs even when the cycle failed, so one bad cycle never ends the loop.
+    needs: run-agent-cycle
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for the next quarter-hour mark, then start the next cycle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          now=$(date -u +%s)
+          next=$(( (now / 900 + 1) * 900 ))
+          # Less than a minute away: skip to the mark after, so two cycles never run back to back.
+          if [ $(( next - now )) -lt 60 ]; then next=$(( next + 900 )); fi
+          echo "Next cycle at $(date -u -d @$next +%H:%M:%S) UTC, waiting $(( next - now ))s"
+          sleep $(( next - now ))
+          # Only one successor: if another trigger already queued a run, leave it at that.
+          waiting=$(gh run list --workflow agent_loop.yml --limit 20 --json status \
+            --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting" or .status=="requested")] | length')
+          if [ "$waiting" -gt 0 ]; then
+            echo "A run is already queued ($waiting) - not starting another."
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            gh workflow run agent_loop.yml --ref master && exit 0
+            sleep 20
+          done
+          echo "Could not start the next cycle; the hourly watchdog will restart the loop."
+          exit 1
