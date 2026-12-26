@@ -1,12 +1,12 @@
 {
  "summary": {
-  "checked_at": "2026-12-26T08:15:59.210696+00:00",
+  "checked_at": "2026-12-26T19:01:09.566243+00:00",
   "source": "https://api.bitget.com/api/v2/spot/market/history-candles (granularity=1min, public)",
   "window_traded_minutes": 20,
   "stale_after_minutes": 15,
-  "total_fills": 799,
+  "total_fills": 800,
   "checked": 799,
-  "pending": 0,
+  "pending": 1,
   "matched": 797,
   "mismatch": 2,
   "no_data": 0,
