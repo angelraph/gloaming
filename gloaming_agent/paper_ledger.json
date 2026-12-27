@@ -1,11 +1,11 @@
 {
-  "cash_usd": 77642.84351552206,
+  "cash_usd": 77208.23118143408,
   "positions": {
-    "RGOOGLUSDT": 5.217200000000014,
+    "RGOOGLUSDT": 6.062100000000014,
     "RMSFTUSDT": -12.0477,
     "RSPYUSDT": 8.5369,
     "RQQQUSDT": 9.849999999999998,
-    "RMETAUSDT": 6.154499999999995,
+    "RMETAUSDT": 6.412299999999995,
     "RNVDAUSDT": 21.713099999999997,
     "RTSLAUSDT": 1.9001000000000092,
     "RAAPLUSDT": 1.5185999999999995,
@@ -7485,6 +7485,26 @@
       "notional_usd": 245.63876000000002,
       "rationale": "RGOOGLUSDT return since the real share's last close -0.72% vs. blended proxy fair-value return +0.88% (futures +0.00%, crypto +2.94%, fx -0.00%) -> spread -1.60%, below the 1.5% threshold -> buy (bet on reversion toward fair value).",
       "cost_usd": 0.368458
+    },
+    {
+      "timestamp": "2026-12-27T09:46:11.574090+00:00",
+      "symbol": "RMETAUSDT",
+      "side": "buy",
+      "qty": 0.2578,
+      "price": 730.47,
+      "notional_usd": 188.31516599999998,
+      "rationale": "RMETAUSDT return since the real share's last close -0.87% vs. blended proxy fair-value return +0.88% (futures +0.00%, crypto +2.94%, fx -0.00%) -> spread -1.75%, below the 1.5% threshold -> buy (bet on reversion toward fair value).",
+      "cost_usd": 0.282473
+    },
+    {
+      "timestamp": "2026-12-27T09:46:14.252976+00:00",
+      "symbol": "RGOOGLUSDT",
+      "side": "buy",
+      "qty": 0.8449,
+      "price": 290.74,
+      "notional_usd": 245.646226,
+      "rationale": "RGOOGLUSDT return since the real share's last close -0.74% vs. blended proxy fair-value return +0.88% (futures +0.00%, crypto +2.94%, fx -0.00%) -> spread -1.62%, below the 1.5% threshold -> buy (bet on reversion toward fair value).",
+      "cost_usd": 0.368469
     }
   ],
   "equity_at_day_start_usd": 95941.01414597806,
