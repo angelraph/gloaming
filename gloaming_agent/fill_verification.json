@@ -1,16 +1,16 @@
 {
  "summary": {
-  "checked_at": "2026-12-27T19:01:01.535081+00:00",
+  "checked_at": "2026-12-27T19:16:04.463625+00:00",
   "source": "https://api.bitget.com/api/v2/spot/market/history-candles (granularity=1min, public)",
   "window_traded_minutes": 20,
   "stale_after_minutes": 15,
   "total_fills": 854,
-  "checked": 852,
-  "pending": 2,
-  "matched": 850,
+  "checked": 854,
+  "pending": 0,
+  "matched": 852,
   "mismatch": 2,
   "no_data": 0,
-  "stale": 71,
+  "stale": 73,
   "median_lag_minutes": 1,
   "max_lag_minutes": 587
  },
@@ -10838,6 +10838,32 @@
    "candle_minute": "2026-12-27T16:00:00+00:00",
    "candle_low": 730.78,
    "candle_high": 730.78
+  },
+  {
+   "key": "2026-12-27T19:00:58.048291+00:00|RMETAUSDT|buy|0.0022",
+   "timestamp": "2026-12-27T19:00:58.048291+00:00",
+   "symbol": "RMETAUSDT",
+   "side": "buy",
+   "price": 730.83,
+   "status": "matched",
+   "lag_minutes": 150,
+   "stale": true,
+   "candle_minute": "2026-12-27T16:30:00+00:00",
+   "candle_low": 730.83,
+   "candle_high": 730.83
+  },
+  {
+   "key": "2026-12-27T19:00:59.479240+00:00|RGOOGLUSDT|buy|0.0001",
+   "timestamp": "2026-12-27T19:00:59.479240+00:00",
+   "symbol": "RGOOGLUSDT",
+   "side": "buy",
+   "price": 291.22,
+   "status": "matched",
+   "lag_minutes": 17,
+   "stale": true,
+   "candle_minute": "2026-12-27T18:43:00+00:00",
+   "candle_low": 291.22,
+   "candle_high": 291.22
   }
  ]
 }
