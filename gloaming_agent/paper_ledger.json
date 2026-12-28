@@ -1,12 +1,12 @@
 {
-  "cash_usd": 71781.52746917265,
+  "cash_usd": 71766.04865773066,
   "positions": {
     "RGOOGLUSDT": 10.282100000000016,
     "RMSFTUSDT": -12.0477,
     "RSPYUSDT": 8.5369,
     "RQQQUSDT": 9.849999999999998,
     "RMETAUSDT": 11.927899999999989,
-    "RNVDAUSDT": 24.690599999999996,
+    "RNVDAUSDT": 24.802499999999995,
     "RTSLAUSDT": 1.9001000000000092,
     "RAAPLUSDT": 0.7987999999999995,
     "RAMZNUSDT": 2.003
@@ -7905,6 +7905,16 @@
       "notional_usd": 0.6900000000000001,
       "rationale": "RNVDAUSDT return since the real share's last close -2.70% vs. blended proxy fair-value return -0.94% (futures -1.14%, crypto -1.00%, fx -0.35%) -> spread -1.76%, below the 1.5% threshold -> buy (bet on reversion toward fair value).",
       "cost_usd": 0.001035
+    },
+    {
+      "timestamp": "2026-12-28T12:45:59.277325+00:00",
+      "symbol": "RNVDAUSDT",
+      "side": "buy",
+      "qty": 0.1119,
+      "price": 138.12,
+      "notional_usd": 15.455628,
+      "rationale": "RNVDAUSDT return since the real share's last close -2.62% vs. blended proxy fair-value return -0.92% (futures -1.11%, crypto -1.00%, fx -0.34%) -> spread -1.69%, below the 1.5% threshold -> buy (bet on reversion toward fair value).",
+      "cost_usd": 0.023183
     }
   ],
   "equity_at_day_start_usd": 95932.39967466115,

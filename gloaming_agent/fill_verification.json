@@ -1,13 +1,13 @@
 {
  "summary": {
-  "checked_at": "2026-12-28T12:30:55.771455+00:00",
+  "checked_at": "2026-12-28T12:46:03.436443+00:00",
   "source": "https://api.bitget.com/api/v2/spot/market/history-candles (granularity=1min, public)",
   "window_traded_minutes": 20,
   "stale_after_minutes": 15,
-  "total_fills": 864,
-  "checked": 863,
+  "total_fills": 865,
+  "checked": 864,
   "pending": 1,
-  "matched": 861,
+  "matched": 862,
   "mismatch": 2,
   "no_data": 0,
   "stale": 73,
@@ -10981,6 +10981,19 @@
    "candle_minute": "2026-12-28T08:16:00+00:00",
    "candle_low": 137.4317,
    "candle_high": 137.5
+  },
+  {
+   "key": "2026-12-28T12:30:54.361983+00:00|RNVDAUSDT|buy|0.005",
+   "timestamp": "2026-12-28T12:30:54.361983+00:00",
+   "symbol": "RNVDAUSDT",
+   "side": "buy",
+   "price": 138.0,
+   "status": "matched",
+   "lag_minutes": 0,
+   "stale": false,
+   "candle_minute": "2026-12-28T12:30:00+00:00",
+   "candle_low": 137.93,
+   "candle_high": 138.04
   }
  ]
 }
