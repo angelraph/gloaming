@@ -261,6 +261,12 @@ def evaluate_decision(
     # through the caps below unchanged.
     reducing_notional = min(notional, abs(existing_notional)) if is_reducing else 0.0
     at_risk_notional = notional - reducing_notional
+    if daily_breaker_triggered and at_risk_notional > 0:
+        reasons.append(
+            f"daily circuit breaker also zeroes the risk-increasing portion "
+            f"({at_risk_notional:.2f}) of this trade - only de-risking can proceed"
+        )
+        at_risk_notional = 0.0
 
     # --- Control: per-symbol position cap (only the risk-increasing portion). ---
     max_symbol_notional = config.max_position_notional_pct * state.equity_usd
