@@ -7917,8 +7917,8 @@
       "cost_usd": 0.023183
     }
   ],
-  "equity_at_day_start_usd": 95932.39967466115,
-  "day_start_date": "2026-12-28",
+  "equity_at_day_start_usd": 95896.15490573065,
+  "day_start_date": "2026-12-29",
   "net_over_cap_cycles": 0,
   "net_over_cap_baseline_usd": 0.0
 }
