@@ -1,13 +1,13 @@
 {
  "summary": {
-  "checked_at": "2026-12-31T07:01:24.341508+00:00",
+  "checked_at": "2026-12-31T07:16:05.032037+00:00",
   "source": "https://api.bitget.com/api/v2/spot/market/history-candles (granularity=1min, public)",
   "window_traded_minutes": 20,
   "stale_after_minutes": 15,
-  "total_fills": 879,
-  "checked": 877,
-  "pending": 2,
-  "matched": 875,
+  "total_fills": 880,
+  "checked": 879,
+  "pending": 1,
+  "matched": 877,
   "mismatch": 2,
   "no_data": 0,
   "stale": 73,
@@ -11163,6 +11163,32 @@
    "candle_minute": "2026-12-31T06:46:00+00:00",
    "candle_low": 136.212,
    "candle_high": 136.27
+  },
+  {
+   "key": "2026-12-31T07:01:19.362123+00:00|RAAPLUSDT|buy|0.043",
+   "timestamp": "2026-12-31T07:01:19.362123+00:00",
+   "symbol": "RAAPLUSDT",
+   "side": "buy",
+   "price": 338.75,
+   "status": "matched",
+   "lag_minutes": 0,
+   "stale": false,
+   "candle_minute": "2026-12-31T07:01:00+00:00",
+   "candle_low": 338.75,
+   "candle_high": 338.75
+  },
+  {
+   "key": "2026-12-31T07:01:21.619336+00:00|RNVDAUSDT|buy|0.0001",
+   "timestamp": "2026-12-31T07:01:21.619336+00:00",
+   "symbol": "RNVDAUSDT",
+   "side": "buy",
+   "price": 136.11,
+   "status": "matched",
+   "lag_minutes": 0,
+   "stale": false,
+   "candle_minute": "2026-12-31T07:01:00+00:00",
+   "candle_low": 136.07,
+   "candle_high": 136.14
   }
  ]
 }
