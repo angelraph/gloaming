@@ -1,13 +1,13 @@
 {
  "summary": {
-  "checked_at": "2026-12-31T08:16:13.824534+00:00",
+  "checked_at": "2026-12-31T08:31:22.523668+00:00",
   "source": "https://api.bitget.com/api/v2/spot/market/history-candles (granularity=1min, public)",
   "window_traded_minutes": 20,
   "stale_after_minutes": 15,
   "total_fills": 883,
-  "checked": 882,
-  "pending": 1,
-  "matched": 880,
+  "checked": 883,
+  "pending": 0,
+  "matched": 881,
   "mismatch": 2,
   "no_data": 0,
   "stale": 73,
@@ -11228,6 +11228,19 @@
    "candle_minute": "2026-12-31T07:44:00+00:00",
    "candle_low": 338.8,
    "candle_high": 338.8
+  },
+  {
+   "key": "2026-12-31T08:16:07.108136+00:00|RAAPLUSDT|buy|0.0465",
+   "timestamp": "2026-12-31T08:16:07.108136+00:00",
+   "symbol": "RAAPLUSDT",
+   "side": "buy",
+   "price": 338.66,
+   "status": "matched",
+   "lag_minutes": 4,
+   "stale": false,
+   "candle_minute": "2026-12-31T08:12:00+00:00",
+   "candle_low": 338.6,
+   "candle_high": 338.66
   }
  ]
 }
